@@ -1,34 +1,44 @@
 # Popbox | Django Toy Store
 
-[Open the live store](https://popbox-yamuna.onrender.com/) · [Source code](https://github.com/Yamuna052005/Toy-Store-Django)
+[Live demo](https://popbox-yamuna.onrender.com/) · [GitHub repository](https://github.com/Yamuna052005/Django-Toy-Project)
 
-Popbox is a Django e-commerce project by [Palepogu Yamuna](https://github.com/Yamuna052005). Both roles use the same homepage and **Login** button. Django checks the account's permissions on each protected request.
+Popbox is a Django e-commerce application where customers can shop for toys and staff can manage inventory. Both roles use the same login page. Django checks permissions on the server before allowing changes to the catalogue.
 
-| Role | Features |
+## Features
+
+| Role | What you can do |
 | --- | --- |
-| Guest | Search by name or category, view toy details and build a cart |
-| Customer | Register, sign in, change quantities, remove items, place cash-on-delivery orders and view personal order history |
-| Admin (staff) | Open **Manage toys**, add products, view stock, edit details and prices, and confirm deletions |
+| Guest | Search by toy name or category, view product details and add items to the cart |
+| Customer | Register, sign in, adjust quantities, remove items, place cash-on-delivery orders and view personal order history |
+| Admin (staff) | Add toys, update descriptions, prices, images and stock, and delete products after confirmation |
 
-## Try the two roles
+## Try the live demo
 
-1. **Customer** — Select **Register**, create an account and sign in. Add a toy to the cart, enter a sample address and place an order. Check **My orders**.
-2. **Admin** — Log out and select **Login**. Use the staff account shared privately by the project owner. Open **Manage toys**, add a test toy, edit its price or stock, then delete that test toy.
+1. **Customer** — Select **Register** and sign in. Add a toy to your cart, enter a sample address and place an order. Open **My orders** to check the total and purchased items.
+2. **Admin** — Sign out and select **Login**. Use the staff credentials shared privately by the project owner. Open **Manage toys**, create a test product, update its price or stock and delete only that test product.
 
-Registration creates customer accounts only. Staff credentials are never included in the repository.
+Public registration creates customer accounts only. The demo records orders without processing payments or arranging deliveries. The first visit after inactivity may take about a minute.
 
-## Technology
+## Tech stack
 
-Python 3.12, Django 5.2, Django REST Framework, Simple JWT, HTML, CSS, SQLite locally and PostgreSQL on Render. Gunicorn serves Django and WhiteNoise serves static files.
+| Component | Technologies |
+| --- | --- |
+| Frontend | HTML, CSS, Django Templates |
+| Backend | Python 3.12, Django 5.2, Django REST Framework |
+| Authentication | Simple JWT, access and refresh tokens |
+| Database | SQLite locally, PostgreSQL on Render |
+| Deployment | Render, Gunicorn, WhiteNoise |
 
 ## Run locally on Windows
 
-Clone the repository in Command Prompt. If you extracted the ZIP, open its folder containing manage.py and skip these first two commands.
+Install Python 3.12 and Git. In Command Prompt, clone the repository and enter the project folder.
 
 ```bat
-git clone https://github.com/Yamuna052005/Toy-Store-Django.git
-cd Toy-Store-Django
+git clone https://github.com/Yamuna052005/Django-Toy-Project.git
+cd Django-Toy-Project
 ```
+
+If you downloaded the ZIP, start in the extracted folder containing `manage.py` and skip the clone step.
 
 ```bat
 python -m venv venv
@@ -41,40 +51,67 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Open [localhost](http://127.0.0.1:8000/) and use the superuser login for local inventory management. Load the sample data only on a fresh database. Repeating the fixture command can overwrite the eight sample products.
+Open [the local store](http://127.0.0.1:8000/). Sign in with your local superuser account to manage toys.
+
+> Load `sample_toys` only once on a fresh database. Running it again can overwrite changes to the eight sample products.
 
 ## Project structure
 
-| Location | Purpose |
+| File or folder | Purpose |
 | --- | --- |
-| myproject/settings.py | Database, JWT, static files and deployment settings |
-| toys/models.py | Toy, Order and OrderItem |
-| toys/views.py and toys/urls.py | Class-based page views, API views and routes |
-| toys/forms.py and toys/serializers.py | Form validation, API data and transactional checkout |
-| toys/authentication.py and toys/permissions.py | Token verification, refresh and staff permissions |
-| toys/templates/toys/ | Separate pages for product CRUD, inventory, login, registration, cart and orders |
-| toys/static/toys/style.css | Responsive styling |
-| render.yaml | Render service and PostgreSQL configuration |
+| [myproject/settings.py](myproject/settings.py) | Database, authentication and static file settings |
+| [toys/models.py](toys/models.py) | Toy, Order and OrderItem models |
+| [toys/views.py](toys/views.py) | Class-based views for product CRUD, shopping and checkout |
+| [toys/urls.py](toys/urls.py) | Storefront and API routes |
+| [toys/forms.py](toys/forms.py) | Registration, product and address forms |
+| [toys/serializers.py](toys/serializers.py) | API validation, price calculations and stock updates |
+| [toys/authentication.py](toys/authentication.py) | Storefront token validation and renewal |
+| [toys/permissions.py](toys/permissions.py) | Staff permissions for catalogue changes |
+| [Templates](toys/templates/toys/) | Storefront, inventory, account, cart and order pages |
+| [Stylesheet](toys/static/toys/style.css) | Responsive layout and styling |
+| [render.yaml](render.yaml) | Render service and database configuration |
 
-## API
+## REST API
 
-Use the same site address as the base URL. Send JSON and use the access token as a Bearer token for protected API requests.
+Use the live demo URL or your local server as the base URL. Send JSON request bodies. For protected endpoints, include `Authorization: Bearer <access_token>`.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| POST | /api/register/ | Create a customer with username, email and password |
-| POST | /api/login/ | Obtain access and refresh tokens |
-| POST | /api/refresh/ or /api/logout/ | Renew access or blacklist a refresh token |
-| GET, POST | /api/toys/ | List toys or create a toy as staff |
-| GET, PUT, PATCH, DELETE | /api/toys/{id}/ | View a toy or modify it as staff |
-| GET, POST | /api/orders/ | List personal orders or check out |
+| POST | `/api/register/` | Register a customer |
+| POST | `/api/login/` | Obtain access and refresh tokens |
+| POST | `/api/refresh/` | Renew the access token |
+| POST | `/api/logout/` | Blacklist the refresh token |
+| GET | `/api/toys/` | List all toys |
+| GET | `/api/toys/{id}/` | View one toy |
+| POST | `/api/toys/` | Add a toy as staff |
+| PUT, PATCH | `/api/toys/{id}/` | Replace or update a toy as staff |
+| DELETE | `/api/toys/{id}/` | Delete a toy as staff |
+| GET | `/api/orders/` | View your orders |
+| POST | `/api/orders/` | Place an order |
 
-Checkout calculates prices on the server and rolls back stock changes if an item is unavailable. Order lines preserve the original name and purchase price.
+### Example order
 
-## Tests and deployment
+Send a POST request to `/api/orders/` with an available toy ID.
 
-Run `python manage.py test` to check role permissions, CRUD, JWT renewal, logout, cart behavior, stock rollback and order privacy.
+```json
+{
+  "address": "12 Example Road, Hyderabad",
+  "items": [
+    { "toy": 1, "quantity": 2 }
+  ]
+}
+```
 
-Render uses the Blueprint in render.yaml. The live database is separate from local SQLite. The optional instructor setup command runs only when configured with a username and encoded password hash. It never promotes an existing customer.
+The server calculates the total using current database prices. If any item has insufficient stock, Django rolls back the entire order. Each order line keeps the original toy name and purchase price even if staff later edit or delete the product.
 
-This is a demonstration store. Checkout records an order without collecting payment or arranging delivery. Sample toys use emoji placeholders. The free hosting service may take a minute to wake up after inactivity.
+## Tests
+
+```bat
+python manage.py test
+```
+
+The [test suite](toys/tests.py) covers role permissions, product CRUD, registration, JWT renewal, logout, cart updates, stock rollback and order privacy.
+
+## Author
+
+**Palepogu Yamuna** · [GitHub](https://github.com/Yamuna052005) · [LinkedIn](https://www.linkedin.com/in/palepogu-yamuna-61945430b/) · [Portfolio](https://palepogu-yamuna-portfolio.vercel.app/)
