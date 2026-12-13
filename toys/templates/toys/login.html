@@ -1,0 +1,13 @@
+{% extends 'toys/base.html' %}
+{% block content %}
+<div class="box">
+    <h2>Login</h2>
+    <p>Customers and admins sign in here. Admins can select <b>Manage toys</b> after login.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>Login</button>
+    </form>
+    <a href="/register/">Create an account</a>
+</div>
+{% endblock %}

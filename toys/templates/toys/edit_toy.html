@@ -1,0 +1,12 @@
+{% extends 'toys/base.html' %}
+{% block content %}
+<div class="box">
+    <h2>Edit toy</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>Save changes</button>
+    </form>
+    
+</div>
+{% endblock %}

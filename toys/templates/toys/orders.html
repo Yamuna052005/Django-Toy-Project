@@ -1,0 +1,14 @@
+{% extends 'toys/base.html' %}
+{% block content %}
+<div class="box">
+    <h2>My orders</h2>
+    {% for order in order_list %}
+        <hr>
+        <b>Order #{{ order.id }} · ₹{{ order.total }}</b>
+        {% for item in order.items.all %}
+            <p>{{ item.name }} × {{ item.quantity }}</p>
+        {% endfor %}
+        <p>{{ order.address }} · {{ order.created }}</p>
+    {% empty %}No orders yet.{% endfor %}
+</div>
+{% endblock %}

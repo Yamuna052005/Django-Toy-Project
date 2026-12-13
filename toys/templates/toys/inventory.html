@@ -1,0 +1,31 @@
+{% extends 'toys/base.html' %}
+{% block content %}
+<section>
+    <small>ADMIN · INVENTORY</small>
+    <h1>Manage toys<span>.</span></h1>
+    <form>
+        <input type="search" name="q" aria-label="Search inventory" placeholder="Toy name or category" value="{{ request.GET.q }}">
+        <button>Search</button>
+        {% if request.GET.q %}<a href="{% url 'inventory' %}">Clear</a>{% endif %}
+    </form>
+</section>
+<div class="row">
+    <h2>{{ toy_list|length }} product{{ toy_list|length|pluralize }}</h2>
+    <a class="button" href="{% url 'add_toy' %}">+ Add toy</a>
+</div>
+{% for toy in toy_list %}
+<article class="inventory-item">
+    <div>
+        <small>{{ toy.category }}</small>
+        <h2><a href="{% url 'toy_detail' toy.pk %}">{{ toy.name }}</a></h2>
+        <div>{{ toy.description|truncatechars:90 }}</div>
+    </div>
+    <b>₹{{ toy.price }}</b>
+    {% if toy.stock %}<b>{{ toy.stock }} in stock</b>{% else %}<b class="danger">Sold out</b>{% endif %}
+    <a href="{% url 'edit_toy' toy.pk %}">Edit</a>
+    <a class="danger" href="{% url 'delete_toy' toy.pk %}">Delete</a>
+</article>
+{% empty %}
+<p>No matching toys. Try another search or add a toy.</p>
+{% endfor %}
+{% endblock %}

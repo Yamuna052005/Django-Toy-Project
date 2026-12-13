@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Popbox | Toy Store</title>
+    <link rel="stylesheet" href="{% static 'toys/style.css' %}">
+</head>
+<body>
+<header>
+    <a class="logo" href="/">popbox<span>✦</span></a>
+    <a href="/">Shop</a>
+    <a href="/cart/">Cart ({{ request.session.cart|length }})</a>
+    {% if user.is_authenticated %}
+        <span class="role">{% if user.is_staff %}Admin{% else %}Customer{% endif %} · {{ user.username }}</span>
+    {% endif %}
+    {% if user.is_staff %}<a href="/inventory/">Manage toys</a><a class="button" href="/toys/add/">+ Add toy</a>{% endif %}
+    {% if user.is_authenticated %}
+        <a href="/orders/">My orders</a>
+        <form method="post" action="/logout/">{% csrf_token %}<button>Logout</button></form>
+    {% else %}
+        <a href="/login/">Login</a>
+        <a class="button" href="/register/">Register</a>
+    {% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

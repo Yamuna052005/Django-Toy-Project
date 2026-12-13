@@ -1,0 +1,33 @@
+{% extends 'toys/base.html' %}
+{% block content %}
+<div class="box">
+    <h2>Shopping cart</h2>
+    {% for toy in toys %}
+        <p>{{ toy.name }} · ₹{{ toy.price }} each</p>
+        <form method="post" action="{% url 'change_cart' toy.pk %}">
+            {% csrf_token %}
+            <button name="action" value="remove">−</button>
+            {{ toy.quantity }}
+            <button name="action" value="add" {% if toy.quantity >= toy.stock %}disabled{% endif %}>+</button>
+            <button class="remove" name="action" value="clear">Remove</button>
+            <b>₹{{ toy.subtotal }}</b>
+            {% if toy.quantity > toy.stock %}<p class="danger">Only {{ toy.stock }} available. Reduce the quantity or remove this item.</p>{% endif %}
+        </form>
+    {% empty %}
+        <p>Your cart is empty.</p>
+    {% endfor %}
+    <p><a href="/">Continue shopping</a></p>
+    {% if toys %}
+        <h3>Total ₹{{ total }}</h3>
+        {% if user.is_authenticated %}
+            <form method="post" action="/checkout/">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button>Place order · Cash on delivery</button>
+            </form>
+        {% else %}
+            <a href="/login/">Login to checkout</a> · <a href="/register/">Register</a>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

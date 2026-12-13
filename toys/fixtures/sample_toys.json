@@ -1,0 +1,90 @@
+[
+  {
+    "model": "toys.toy",
+    "pk": 1,
+    "fields": {
+      "name": "Honey Bear",
+      "category": "Soft toys",
+      "description": "A fluffy golden teddy with a stitched smile.",
+      "price": 499,
+      "stock": 10
+    }
+  },
+  {
+    "model": "toys.toy",
+    "pk": 2,
+    "fields": {
+      "name": "Cherry Racer",
+      "category": "Vehicles",
+      "description": "A little red pull-back racing car.",
+      "price": 349,
+      "stock": 10
+    }
+  },
+  {
+    "model": "toys.toy",
+    "pk": 3,
+    "fields": {
+      "name": "Rainbow Blocks",
+      "category": "Building",
+      "description": "A set of 24 colourful stacking blocks.",
+      "price": 699,
+      "stock": 10
+    }
+  },
+  {
+    "model": "toys.toy",
+    "pk": 4,
+    "fields": {
+      "name": "Moon Explorer",
+      "category": "Space",
+      "description": "A wooden rocket for pretend space travel.",
+      "price": 549,
+      "stock": 10
+    }
+  },
+  {
+    "model": "toys.toy",
+    "pk": 5,
+    "fields": {
+      "name": "Forest Friends",
+      "category": "Puzzles",
+      "description": "A 36-piece woodland puzzle.",
+      "price": 299,
+      "stock": 10
+    }
+  },
+  {
+    "model": "toys.toy",
+    "pk": 6,
+    "fields": {
+      "name": "Panda Pal",
+      "category": "Soft toys",
+      "description": "A soft black and white panda.",
+      "price": 449,
+      "stock": 10
+    }
+  },
+  {
+    "model": "toys.toy",
+    "pk": 7,
+    "fields": {
+      "name": "Melody Drum",
+      "category": "Music",
+      "description": "A small drum with two wooden sticks.",
+      "price": 599,
+      "stock": 10
+    }
+  },
+  {
+    "model": "toys.toy",
+    "pk": 8,
+    "fields": {
+      "name": "Sky Express",
+      "category": "Vehicles",
+      "description": "A blue passenger plane with rolling wheels.",
+      "price": 399,
+      "stock": 10
+    }
+  }
+]

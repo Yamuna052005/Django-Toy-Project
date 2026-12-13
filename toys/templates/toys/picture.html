@@ -1,0 +1,15 @@
+<figure>
+    {% if toy.image %}
+        <img src="{{ toy.image }}" alt="{{ toy.name }}">
+    {% else %}
+        {% if toy.name == 'Honey Bear' %}🧸
+        {% elif toy.name == 'Cherry Racer' %}🏎️
+        {% elif toy.name == 'Rainbow Blocks' %}🧱
+        {% elif toy.name == 'Moon Explorer' %}🚀
+        {% elif toy.name == 'Forest Friends' %}🧩
+        {% elif toy.name == 'Panda Pal' %}🐼
+        {% elif toy.name == 'Melody Drum' %}🥁
+        {% elif toy.name == 'Sky Express' %}✈️
+        {% else %}🎁{% endif %}
+    {% endif %}
+</figure>

@@ -1,0 +1,12 @@
+{% extends 'toys/base.html' %}
+{% block content %}
+<div class="box">
+    <h2>Delete {{ toy.name }}?</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button>Confirm deletion</button>
+    </form>
+    <a href="/">Cancel</a>
+</div>
+{% endblock %}

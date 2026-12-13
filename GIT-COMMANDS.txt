@@ -1,0 +1,33 @@
+Use Command Prompt. Choose ONE option.
+
+1. No local Git folder (recommended after deleting your old copy)
+Open Command Prompt in a new empty directory. The repository already contains the project.
+
+git clone https://github.com/Yamuna052005/Toy-Store-Django.git
+cd Toy-Store-Django
+
+2. Already have a Git clone
+From the existing project folder, check for local edits before pulling.
+
+git status
+git pull --ff-only origin main
+
+3. Use the downloaded ZIP as your Git working copy
+Open a terminal inside the freshly extracted folder containing manage.py. Only use these commands if it has no .git directory. They attach the existing history without replacing your working files.
+
+git init -b main
+git remote add origin https://github.com/Yamuna052005/Toy-Store-Django.git
+git fetch origin main
+git reset --mixed origin/main
+git branch --set-upstream-to=origin/main main
+git status
+
+For later changes, review the staged files before committing. Never commit credentials or database files.
+
+git add README.md toys
+git diff --cached --stat
+git commit -m "Update toy store features and documentation"
+git pull --rebase origin main
+git push origin main
+
+If Git reports a conflict, resolve it before pushing. Do not force push.

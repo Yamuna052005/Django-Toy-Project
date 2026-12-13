@@ -1,0 +1,13 @@
+<div class="row">
+    <b>₹{{ toy.price }}</b>
+    <form method="post" action="{% url 'change_cart' toy.pk %}">
+        {% csrf_token %}
+        {% if toy.stock %}
+            <button name="action" value="add">Add to cart</button>
+        {% else %}Sold out{% endif %}
+    </form>
+</div>
+{% if user.is_staff %}
+    <p><a href="{% url 'edit_toy' toy.pk %}">Edit</a> ·
+    <a class="danger" href="{% url 'delete_toy' toy.pk %}">Delete</a></p>
+{% endif %}

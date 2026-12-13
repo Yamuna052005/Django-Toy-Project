@@ -1,0 +1,11 @@
+{% extends 'toys/base.html' %}
+{% block content %}
+<article class="box">
+    {% include 'toys/picture.html' %}
+    <small>{{ toy.category }}</small>
+    <h2>{{ toy.name }}</h2>
+    <p>{{ toy.description }}</p>
+    <p>{{ toy.stock }} in stock</p>
+    {% include 'toys/actions.html' %}
+</article>
+{% endblock %}
